@@ -14,7 +14,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/plants',
-                element: <h2>Plants</h2>
+                element: <h2 className="container">Plants</h2>
             },
             {
                 path: '/login',
