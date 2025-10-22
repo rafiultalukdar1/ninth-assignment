@@ -21,7 +21,7 @@ const Plants = () => {
                     <p className='text-center text-[#5C8A6B] text-[18px] md:text-[20px]'>Handpicked collection of the most loved and easy-to-care-for plants</p>
                     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-[50px] gap-[20px] gap-y-[30px]'>
                         {
-                            plants.slice(0, 6).map(plant => <Plant plant={plant}></Plant>)
+                            plants.slice(0, 6).map(plant => <Plant key={plant.plantId} plant={plant}></Plant>)
                         }
                     </div>
                 </div>

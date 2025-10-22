@@ -1,9 +1,10 @@
 import React from 'react';
 import { FaStar } from 'react-icons/fa';
+import { Link } from 'react-router';
 
 const Plant = ({plant}) => {
 
-    const {image, plantName, rating, price} = plant;
+    const {image, plantName, rating, price, plantId} = plant;
 
     return (
         <>
@@ -14,7 +15,7 @@ const Plant = ({plant}) => {
                     <h3 className='text-[24px] text-[#288A49] font-bold'>${price}</h3>
                     <p className='flex items-center gap-1 text-[#FF8811] text-[18px] font-medium'><FaStar /><span>{rating}</span></p>
                 </div>
-                <button className='mt-[20px] mb-2 bg-[#288A49] py-[8px] w-full text-center text-white text-[17px] font-semibold rounded-[4px]'>View Details</button>
+                <Link to={`/plants-details/${plantId}`} className='block mt-[20px] mb-2 bg-[#288A49] py-[8px] w-full text-center text-white text-[17px] font-semibold rounded-[4px]'>View Details</Link>
             </div>
         </>
     );
