@@ -7,7 +7,7 @@ import { LuLeaf } from 'react-icons/lu';
 const Footer = () => {
     return (
         <>
-           <div className='bg-[#F8F8F8]'>
+           <div className='bg-[#F8F8F8] shadow-sm'>
                 <div className='container'>
                     <div className='py-[35px] grid grid-cols-12 gap-[20px] gap-y-[30px] border-b border-[#288a49ef]'>
                         <div className='col-span-12 sm:col-span-6 lg:col-span-4'>

@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import Root from "../layouts/Root";
 import HomePage from "../pages/HomePage";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
 
 export const router = createBrowserRouter([
     {
@@ -18,11 +20,11 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/login',
-                element: <h2>Login</h2>
+                Component: Login,
             },
             {
                 path: '/register',
-                element: <h2>Register</h2>
+                Component: Register,
             },
             {
                 path: '/profile',

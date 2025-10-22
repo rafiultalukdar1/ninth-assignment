@@ -17,3 +17,26 @@ body {
 button {
   cursor: pointer;
 }
+
+nav a.active {
+  color: #288A49;
+}
+
+.navbar-end a.active {
+  color: #fff;
+  background: #288A49;
+}
+
+.form-label {
+  @apply label text-[#141414] text-[18px] font-semibold pt-2;
+}
+
+.form-input {
+  @apply w-full px-[15px] py-[8px] text-[#464545] text-[15px] outline-0 border border-[#5c8a6b81] focus:border-[#288A49] bg-[#F3F3F3] rounded-[4px];
+}
+
+.divider::before,
+.divider::after {
+  background: #288a49ef;
+  height: 1px;
+}
