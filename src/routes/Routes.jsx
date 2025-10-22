@@ -3,6 +3,7 @@ import Root from "../layouts/Root";
 import HomePage from "../pages/HomePage";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import Profile from "../pages/Profile";
 
 export const router = createBrowserRouter([
     {
@@ -28,7 +29,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/profile',
-                element: <h2>My Profile</h2>
+                Component: Profile,
             }
         ]
     }
