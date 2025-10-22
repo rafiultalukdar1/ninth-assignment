@@ -9,6 +9,7 @@ const Login = () => {
     const [showPass, setShowPass] = useState(false);
     const { setUser, logIn, createUserGoogle} = use(AuthContext);
 
+    // Form Login
     const handleLogin = (e) => {
         e.preventDefault();
         const email = e.target.email.value;
