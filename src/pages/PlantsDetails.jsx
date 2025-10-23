@@ -1,23 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useLoaderData, useParams } from 'react-router';
+import LeftAside from '../components/PlantsDetails/LeftAside';
+import RightAside from '../components/PlantsDetails/RightAside';
 
 const PlantsDetails = () => {
     const data = useLoaderData();
     const { plantId } = useParams();
-    const [foundPlant, setFoundPlant] = useState(null);
 
-    useEffect(() => {
-        const plant = data.find(item => item.id == plantId);
-        setFoundPlant(plant);
-    }, [plantId, data]);
+    const foundPlant = data.find(item => String(item.plantId) === String(plantId));
 
     if (!foundPlant) {
         return <p>Loading plant details...</p>;
     }
 
     return (
-        <div>
-            <h2 className='text-5xl font-bold'>{foundPlant.plantName}</h2>
+        <div className='py-[50px] md:py-[75px]'>
+            <div className='container'>
+                <div className='grid lg:grid-cols-2 gap-[30px] items-start'>
+                    <LeftAside foundPlant={foundPlant} />
+                    <RightAside foundPlant={foundPlant} />
+                </div>
+            </div>
         </div>
     );
 };

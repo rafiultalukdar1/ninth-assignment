@@ -7,6 +7,8 @@ import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStat
 const googleProvider = new GoogleAuthProvider();
 const auth = getAuth(app);
 
+console.log(auth.currentUser)
+
 const AuthProvider = ({children}) => {
 
     const [user, setUser] = useState(null);
@@ -35,7 +37,7 @@ const AuthProvider = ({children}) => {
 
 
     const updateUser = (updatedData) => {
-        return updateProfile(auth.currentUser, updatedData);
+        return updateProfile(user, updatedData);
     };
 
     

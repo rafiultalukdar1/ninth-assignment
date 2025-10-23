@@ -22,7 +22,7 @@ const NavBar = () => {
 
     return (
         <>
-            <div className='bg-[#F8F8F8] shadow-sm py-[10px] '>
+            <div className='bg-[#F8F8F8] shadow-sm py-[10px] sticky top-0 z-99'>
                 <div className='navbar container'>
                     <div className='navbar-start'>
                         <div className='dropdown'>

@@ -6,8 +6,6 @@ const Plants = () => {
 
     const data = useLoaderData();
 
-    console.log(data)
-
     return (
         <>
             <div className='py-[50px] md:py-[75px]'>

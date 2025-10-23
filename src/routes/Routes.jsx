@@ -35,7 +35,7 @@ export const router = createBrowserRouter([
                 Component: Profile,
             },
             {
-                path: '/plants-details/:id',
+                path: '/plants-details/:plantId',
                 loader: () => fetch('/plants.json'),
                 Component: PlantsDetails,
             }
