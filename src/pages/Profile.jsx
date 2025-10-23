@@ -1,33 +1,29 @@
 import React, { use } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
-import { toast } from 'react-toastify';
+import Loading from './Loading';
+import { Link } from 'react-router';
+import RecentBookings from '../components/Home/RecentBookings';
 
 const Profile = () => {
-    const { user, logOut } = use(AuthContext);
+    const { user } = use(AuthContext);
 
     if (!user) {
-        return <p className='container'>Loading user profile...</p>;
+        return <Loading></Loading>;
     }
-
-    // Log Out
-    const handleLogOut = () => {
-        logOut()
-            .then(() => {
-                toast.success('You logged out successfully');
-            })
-            .catch(error => {
-                toast.error(error.message);
-            })
-    };
 
     return (
         <>
-            <div className='container flex items-center justify-center'>
-                <div className='py-[28px] px-[35px] bg-white rounded-[8px] shadow-xl my-[90px] max-w-[350px] w-full'>
-                    <img className='h-[65px] w-[65px] object-cover rounded-full' src={user.photoURL} alt={user.displayName} />
-                    <h2 className='text-[20px] text-[#141414] font-semibold pt-4'>Name: {user.displayName}</h2>
-                    <p className='text-[16px] text-[#141414] py-1.5'>Email: {user.email}</p>
-                    <button onClick={handleLogOut} className='py-[8px] px-[25px] bg-[#288A49] text-white text-[18px] font-semibold rounded-[8px] w-full mt-[10px]'>LogOut</button>
+            <div className='py-[50px] md:py-[75px]'>
+                <div className='container'>
+                    <div className='p-[15px] md:py-[30px] md:px-[35px] bg-white rounded-lg shadow-xl max-w-[500px] w-full flex gap-[22px] mx-auto'>
+                        <img className='h-[100px] md:h-[120px] md:w-[120px] object-cover rounded-full' src={user.photoURL} alt={user.displayName} />
+                        <div>
+                            <h2 className='text-[20px] text-[#141414] font-semibold'>{user.displayName}</h2>
+                            <p className='text-[16px] text-[#141414]'>{user.email}</p>
+                            <Link to='/profile-edit' className='py-[8px] px-[20px] bg-[#288A49] text-white font-medium rounded-[8px] mt-[10px] block'>Update Profile</Link>
+                        </div>
+                    </div>
+                    <RecentBookings></RecentBookings>
                 </div>
             </div>
         </>

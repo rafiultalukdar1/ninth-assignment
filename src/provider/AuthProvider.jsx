@@ -6,16 +6,14 @@ import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStat
 const googleProvider = new GoogleAuthProvider();
 const auth = getAuth(app);
 
-console.log(auth.currentUser)
-
 const AuthProvider = ({children}) => {
 
     const [user, setUser] = useState(null);
-
-    console.log(user);
+    const [loading, setLoading]= useState(true);
 
     // Register 
     const createUser = (email, password) => {
+        setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password);
     }
 
@@ -26,11 +24,13 @@ const AuthProvider = ({children}) => {
 
     // Log In
     const logIn = (email, password) => {
+        setLoading(true);
         return signInWithEmailAndPassword(auth, email, password);
     }
 
     // Log Out
     const logOut = () => {
+        setLoading(true);
         return signOut(auth);
     }
 
@@ -39,13 +39,10 @@ const AuthProvider = ({children}) => {
         return updateProfile(userInfo, updatedData);
     };
 
-    
-
-
-
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
+            setLoading(false);
         })
         return () => {
             unsubscribe();
@@ -55,13 +52,14 @@ const AuthProvider = ({children}) => {
     const authData = {
         user,
         setUser,
+        loading,
+        setLoading,
         createUser,
         updateUser,
         createUserGoogle,
         logIn,
         logOut,
     }
-
 
     return <>
         <AuthContext value={authData}>{children}</AuthContext>

@@ -2,6 +2,7 @@ import React from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import LeftAside from '../components/PlantsDetails/LeftAside';
 import RightAside from '../components/PlantsDetails/RightAside';
+import ErrorPage from './ErrorPage';
 
 const PlantsDetails = () => {
     const data = useLoaderData();
@@ -10,7 +11,7 @@ const PlantsDetails = () => {
     const foundPlant = data.find(item => String(item.plantId) === String(plantId));
 
     if (!foundPlant) {
-        return <p>Loading plant details...</p>;
+        return <ErrorPage></ErrorPage>;
     }
 
     return (

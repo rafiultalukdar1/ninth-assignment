@@ -13,23 +13,23 @@ const NavBar = () => {
     const handleLogOut = () => {
         logOut()
             .then(() => {
-                toast('You logged out successfully')
+                toast.success('You logged out successfully!');
             })
             .catch(error => {
-                alert(error.message)
+                toast.error(error.message);
             })
-    }
+    };
 
     return (
         <>
-            <div className='bg-[#F8F8F8] shadow-sm py-[10px] sticky top-0 z-99'>
+            <div className='bg-[#F8F8F8] shadow-sm py-2.5 sticky top-0 z-99'>
                 <div className='navbar container'>
                     <div className='navbar-start'>
                         <div className='dropdown'>
                             <div tabIndex={0} role='button' className='lg:hidden cursor-pointer mr-3.5'>
                                 <svg xmlns='http://www.w3.org/2000/svg' className='h-8 w-10' fill='none' viewBox='0 0 24 24' stroke='currentColor'><path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M4 6h16M4 12h8m-8 6h16' /> </svg>
                             </div>
-                            <nav tabIndex="-1" className="menu menu-sm dropdown-content bg-base-100 rounded-box z-2 mt-3 w-52 p-2 shadow px-[20px] py-[12px] space-y-1.5">
+                            <nav tabIndex="-1" className="menu menu-sm dropdown-content bg-base-100 rounded-box z-2 mt-3 w-52 p-2 shadow px-5 py-3 space-y-1.5">
                                 <NavLink to='/' className='text-[18px] font-medium text-[#141414]'>Home</NavLink>
                                 <NavLink to='/plants' className='text-[18px] font-medium text-[#141414]'>Plants</NavLink>
                                 <NavLink to='/profile' className='text-[18px] font-medium text-[#141414]'>My Profile</NavLink>
@@ -53,10 +53,10 @@ const NavBar = () => {
                                 </div>
                                 {
                                     open ? (
-                                    <div className='absolute menu bg-base-100 right-0 w-[200px] px-[15px] py-[22px] rounded-[8px] shadow-xl'>
+                                    <div className='absolute menu bg-base-100 right-0 w-[235px] px-[15px] py-[22px] rounded-lg shadow-xl'>
                                         <h2 className='text-[20px] text-[#141414] font-semibold'>{user.displayName}</h2>
                                         <p className='text-[14px] text-[#141414]'>{user.email}</p>
-                                        <button onClick={handleLogOut} className='py-[6px] bg-[#288A49] text-white text-[16px] font-medium rounded-[8px] w-full mt-[10px]'>LogOut</button>
+                                        <button onClick={handleLogOut} className='py-1.5 bg-[#288A49] text-white text-[16px] font-medium rounded-lg w-full mt-2.5'>LogOut</button>
                                     </div>
                                     ) : ('')
                                 }
@@ -64,9 +64,9 @@ const NavBar = () => {
                             </>
                         ) : (
                             <>
-                                <div className='flex items-center gap-[8px]'>
-                                    <NavLink to='/login' className='py-[8px] px-[25px] bg-white rounded-[8px] text-[#288A49] border border-[#288A49] text-[18px] font-semibold'>Login</NavLink>
-                                    <NavLink to='/register' className='py-[8px] px-[25px] bg-white rounded-[8px] text-[#288A49] border border-[#288A49] text-[18px] font-semibold hidden sm:block'>Register</NavLink>
+                                <div className='flex items-center gap-2'>
+                                    <NavLink to='/login' className='py-2 px-[25px] bg-white rounded-lg text-[#288A49] border border-[#288A49] text-[18px] font-semibold'>Login</NavLink>
+                                    <NavLink to='/register' className='py-2 px-[25px] bg-white rounded-lg text-[#288A49] border border-[#288A49] text-[18px] font-semibold hidden sm:block'>Register</NavLink>
                                 </div>
                             </>
                         )}

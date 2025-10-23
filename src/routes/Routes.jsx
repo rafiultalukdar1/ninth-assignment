@@ -6,6 +6,9 @@ import Register from "../pages/Register";
 import Profile from "../pages/Profile";
 import PlantsDetails from "../pages/PlantsDetails";
 import Plants from "../pages/Plants";
+import PrivetRoute from "../provider/PrivetRoute";
+import ProfileEdit from "../pages/ProfileEdit";
+import ErrorPage from "../pages/ErrorPage";
 
 export const router = createBrowserRouter([
     {
@@ -32,12 +35,26 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/profile',
-                Component: Profile,
+                element: <PrivetRoute>
+                    <Profile></Profile>
+                </PrivetRoute>,
             },
             {
                 path: '/plants-details/:plantId',
                 loader: () => fetch('/plants.json'),
-                Component: PlantsDetails,
+                element: <PrivetRoute>
+                    <PlantsDetails></PlantsDetails>
+                </PrivetRoute>,
+            },
+            {
+                path: '/profile-edit',
+                element: <PrivetRoute>
+                    <ProfileEdit></ProfileEdit>
+                </PrivetRoute>
+            },
+            {
+                path: '*',
+                Component: ErrorPage,
             }
         ]
     }

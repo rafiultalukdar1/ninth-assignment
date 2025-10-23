@@ -4,7 +4,7 @@ import { SiUnacademy } from 'react-icons/si';
 const EssentialCard = ({icon: Icon, title, paragraph}) => {
     return (
         <>
-            <div className='py-[25px] px-[40px] bg-white rounded-[8px] shadow-xl flex flex-col justify-between items-center gap-3'>
+            <div className='py-[25px] px-10 bg-white rounded-lg shadow-xl flex flex-col justify-between items-center gap-3'>
                 <div className='bg-[#E9F3EC] h-[60px] w-[60px] flex items-center justify-center rounded-full'>
                         {Icon && <Icon className='text-[#2A8B4B]' size={30} />}
                 </div>
