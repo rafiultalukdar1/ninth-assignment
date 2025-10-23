@@ -7,7 +7,7 @@ import { toast } from 'react-toastify';
 const Register = () => {
 
     const [showPass, setShowPass] = useState(false);
-    const {createUser, setUser, createUserGoogle, updateUser} = use(AuthContext);
+    const {createUser, createUserGoogle, updateUser} = use(AuthContext);
 
     // Form SignIn / Register
     const handleRegister = (e) => {
@@ -22,16 +22,13 @@ const Register = () => {
         createUser(email, password)
             .then(result => {
                 e.target.reset();
-                const user = (result.user);
-                setUser(user);
 
-                updateUser({ displayName: name, photoURL: photo })
+                updateUser(result.user,{ displayName: name, photoURL: photo })
                     .then(() => {
-                        setUser({ ...user, displayName: name, photoURL: photo });
+                        
                     })
                     .catch((error) => {
                         console.log(error);
-                        setUser(user);
                     });
             })
             .catch(error => {
@@ -43,9 +40,8 @@ const Register = () => {
     // Google SignIn
     const handleGoogleSignIn = () => {
         createUserGoogle()
-            .then(result => {
-                const user = result.user;
-                setUser(user);
+            .then(() => {
+                
             })
             .catch(error => {
                 console.log(error);

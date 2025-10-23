@@ -3,7 +3,6 @@ import app from '../firebase/firebase.config';
 export const AuthContext = createContext();
 import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 
-
 const googleProvider = new GoogleAuthProvider();
 const auth = getAuth(app);
 
@@ -35,9 +34,9 @@ const AuthProvider = ({children}) => {
         return signOut(auth);
     }
 
-
-    const updateUser = (updatedData) => {
-        return updateProfile(user, updatedData);
+    // Profile
+    const updateUser = (userInfo, updatedData) => {
+        return updateProfile(userInfo, updatedData);
     };
 
     
