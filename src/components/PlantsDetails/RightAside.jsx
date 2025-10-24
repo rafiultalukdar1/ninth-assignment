@@ -27,7 +27,7 @@ const RightAside = ({foundPlant}) => {
     return (
         <>
            <div data-aos="fade-up" className='border border-[#E0DAD1] p-[15px] sm:p-[25px] rounded-md'>
-                <h2 className='text-[#141414] text-[20px] md:text-[24px] font-semibold pb-2'>Book This Plants</h2>
+                <h2 className='text-[#141414] text-[20px] md:text-[24px] font-semibold pb-2'>Book Consultation!</h2>
                 <form onSubmit={handleSubmit}>
                     <label className='flex items-center gap-1 form-label mt-2'><FaRegUser /><span>Your Name</span></label>
                     <input name='name' className='form-input mt-1' type="text" placeholder="Enter your name"/>
