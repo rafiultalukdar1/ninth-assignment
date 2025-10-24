@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FaRegUser } from 'react-icons/fa';
 import { IoIosMail } from 'react-icons/io';
 import { toast } from 'react-toastify';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 const RightAside = ({foundPlant}) => {
 
@@ -13,9 +15,18 @@ const RightAside = ({foundPlant}) => {
         e.target.reset();
     };
 
+    // AOS
+    useEffect(() => {
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+        AOS.refresh();
+    }, []);
+
     return (
         <>
-           <div className='border border-[#E0DAD1] p-[15px] sm:p-[25px] rounded-[8px]'>
+           <div data-aos="fade-up" className='border border-[#E0DAD1] p-[15px] sm:p-[25px] rounded-md'>
                 <h2 className='text-[#141414] text-[20px] md:text-[24px] font-semibold pb-2'>Book This Plants</h2>
                 <form onSubmit={handleSubmit}>
                     <label className='flex items-center gap-1 form-label mt-2'><FaRegUser /><span>Your Name</span></label>
@@ -37,7 +48,7 @@ const RightAside = ({foundPlant}) => {
                             <h4 className='text-[#288A49] text-[18px] font-bold'>$ {price}</h4>
                         </div>
                     </div>
-                    <button type='submit' className='w-full bg-[#288A49] py-[8px] text-center text-white text-[17px] font-semibold rounded-[4px] mt-[20px]'>Book Now</button>
+                    <button type='submit' className='w-full bg-[#288A49] py-2 text-center text-white text-[17px] font-semibold rounded mt-5'>Book Now</button>
                 </form>
             </div> 
         </>

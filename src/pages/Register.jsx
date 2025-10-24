@@ -22,21 +22,22 @@ const Register = () => {
         const lowercasePattern = /[a-z]/;
 
         if (password.length < 6) {
-            setPassError("Password must be at least 6 characters long");
+            setPassError("Length must be at least 6 character");
             return;
         }
         else if (!uppercasePattern.test(password)) {
-            setPassError("Password must contain at least one uppercase letter");
+            setPassError("Must have an Uppercase letter in the password");
             return;
         }
         else if (!lowercasePattern.test(password)) {
-            setPassError("Password must contain at least one lowercase letter");
+            setPassError("Must have a Lowercase letter in the password");
             return;
         }
 
         createUser(email, password)
             .then(result => {
                 e.target.reset();
+                toast.success('Account created successfully!');
                 updateUser(result.user,{ displayName: name, photoURL: photo })
                     .then(() => {
                         toast.success('Account created successfully!');

@@ -1,14 +1,25 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FaStar } from 'react-icons/fa';
 import { Link } from 'react-router';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 const Plant = ({plant}) => {
 
     const {image, plantName, rating, price, plantId} = plant;
 
+    // AOS
+    useEffect(() => {
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+        AOS.refresh();
+    }, []);
+
     return (
         <>
-            <div className='rounded-lg bg-[#FFF] shadow-sm p-4'>
+            <div data-aos="fade-up" className='rounded-lg bg-[#FFF] shadow-sm p-4'>
                 <img className='w-full h-[270px] object-cover rounded' src={image} alt="" />
                 <h4 className='text-[24px] text-[#141414] font-semibold pt-[15px] pb-2'>{plantName}</h4>
                 <div className='flex justify-between items-center'>
