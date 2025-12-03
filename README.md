@@ -1,4 +1,3 @@
-# Assignment 09
 # GreenNest – Indoor Plant Care & Store
 
 ## Overview

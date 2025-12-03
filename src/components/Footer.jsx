@@ -26,20 +26,20 @@ const Footer = () => {
                             <h4 className='text-[21px] text-black font-semibold pb-[15px]'>Contact Us</h4>
                             <ul className='flex flex-col gap-[12px]'>
                                 <li className='text-[18px] text-[#141414] font-medium flex items-center gap-[7px]'><IoIosMail /><span>support@plants.com</span></li>
-                                <li className='text-[18px] text-[#141414] font-medium flex items-center gap-[7px]'><FaPhoneVolume /><span>+1 (416) xxx xxxx</span></li>
-                                <li className='text-[18px] text-[#141414] font-medium flex items-center gap-[7px]'><IoLocation /><span>Toronto, ON, Canada</span></li>
+                                <li className='text-[18px] text-[#141414] font-medium flex items-center gap-[7px]'><FaPhoneVolume /><span>+880 1XXX-XXXXXX </span></li>
+                                <li className='text-[18px] text-[#141414] font-medium flex items-center gap-[7px]'><IoLocation /><span>Dhaka, Bangladesh </span></li>
                             </ul>
                         </div>
                         <div className='col-span-12 sm:col-span-6 lg:col-span-2'>
                             <h4 className='text-[21px] text-black font-semibold pb-[15px]'>Follow Us</h4>
-                            <ul className='flex items-center gap-[12px]'>
+                            <ul className='flex items-center gap-3'>
                                 <li className='text-[#128639] hover:text-[#288A49] duration-300 cursor-pointer'><FaInstagram size={30} /></li>
                                 <li className='text-[#128639] hover:text-[#288A49] duration-300 cursor-pointer'><FaFacebookSquare size={30} /></li>
                                 <li className='text-[#128639] hover:text-[#288A49] duration-300 cursor-pointer'><FaPinterestSquare size={30} /></li>
                             </ul>
                         </div>
                     </div>
-                    <div className='py-[28px] text-center'>
+                    <div className='py-[29px] text-center'>
                         <p className='text-[#141414] text-[16px]'>© 2025 GreenNest. All rights reserved.</p>
                     </div>
                 </div>

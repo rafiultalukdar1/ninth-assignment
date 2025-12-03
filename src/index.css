@@ -22,7 +22,7 @@ nav a.active {
   color: #288A49;
 }
 
-.navbar-end a.active {
+.auth-button a.active {
   color: #fff;
   background: #288A49;
 }
